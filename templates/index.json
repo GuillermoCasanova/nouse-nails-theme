@@ -28,6 +28,7 @@
     },
     "hae_marquee_banner_QJ6KwN": {
       "type": "hae-marquee-banner",
+      "disabled": true,
       "name": "News ticker banner",
       "settings": {
         "color_scheme": "scheme-cc80f6b4-b558-4219-8256-b69a754c7c0a",
@@ -36,7 +37,6 @@
     },
     "hae_marquee_banner_qecYUT": {
       "type": "hae-marquee-banner",
-      "disabled": true,
       "name": "News ticker banner",
       "settings": {
         "color_scheme": "scheme-cc80f6b4-b558-4219-8256-b69a754c7c0a",
