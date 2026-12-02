@@ -533,7 +533,7 @@
       "announcement-bar": {
         "type": "announcement-bar",
         "settings": {
-          "announcement_text": "<p>⭐️ <a href=\"/collections/new-arrivals\" title=\"New Arrivals\">Bright Future Collection</a> Is Here | Free U.S. Shipping Over $30+</p>",
+          "announcement_text": "<p>🫨 Buy 4, Get 1 Free until Dec 15 | Free U.S. Shipping Over $30+</p>",
           "color_scheme": "scheme-cc80f6b4-b558-4219-8256-b69a754c7c0a",
           "show_close_button": true
         }
