@@ -188,6 +188,51 @@
         "page": ""
       }
     },
+    "hae_faqs_6hyjMK": {
+      "type": "hae-faqs",
+      "blocks": {
+        "faq_block_k7RVwf": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Are NOUS NAILS vegan and cruelty-free?",
+            "answer": "<p>Yes. <strong>NOUS NAILS</strong> are vegan and cruelty-free.</p>"
+          }
+        },
+        "faq_block_LkqiVf": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Are your products HEMA-free?",
+            "answer": "<p>No Nasties, Just Nail Magic. <strong>NOUS NAILS</strong> left out the top 10 most questionable ingredients—so you can shine without worry. That means no formaldehyde, HEMA, DBP, TPHP, or toluene. Ever.</p>"
+          }
+        },
+        "faq_block_adWKPa": {
+          "type": "faq_block",
+          "settings": {
+            "question": "How can I contact NOUS NAILS?",
+            "answer": "<p>✱ For general questions, use our <a href=\"/pages/contact\" title=\"Contact\">contact form</a> or email <a href=\"mailto:hello@nousnails.com\" title=\"mailto:hello@nousnails.com\">hello@nousnails.com</a>.<br/>✱ For PR, partnerships, or wholesale inquiries, email <a href=\"mailto:partnerships@nousnails.com\" title=\"mailto:partnerships@nousnails.com\">partnerships@nousnails.com</a>.</p>"
+          }
+        },
+        "faq_block_GwYxnh": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Are your nails ingredients European compliant?",
+            "answer": "<p>Yes, our nail ingredients are considered cleaner alternative and compliant to European standards.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_block_k7RVwf",
+        "faq_block_LkqiVf",
+        "faq_block_adWKPa",
+        "faq_block_GwYxnh"
+      ],
+      "name": "FAQ Section",
+      "settings": {
+        "color_scheme": "",
+        "heading": "General",
+        "page": ""
+      }
+    },
     "hae_faqs_rafz9D": {
       "type": "hae-faqs",
       "blocks": {
@@ -267,6 +312,34 @@
             "question": "Can I cure it in the sun?",
             "answer": "<p>Yes! A <strong>10 min sun cure</strong> will suffice if you are walking with bright sun in the daytime.<br/>✱ However, please note depending on sun index availability in your region or season may vary the outcome.&nbsp;</p>"
           }
+        },
+        "faq_block_imHXLb": {
+          "type": "faq_block",
+          "settings": {
+            "question": "How do I remove NOUS NAILS?",
+            "answer": "<p>Apply <a href=\"/products/ctrl-delete-nail-remover-serum\" title=\"Ctrl+Delete Vitamin Serum Remover\">Ctrl+Delete Vitamin Serum</a> around the edges of each nail. Let sit for 30-60 secs. Gently lift the strip using the wooden stick as the serum works underneath. Never force or peel the strips off.</p>"
+          }
+        },
+        "faq_block_7zHrJa": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Will these damage my nails?",
+            "answer": "<p>No. When applied and removed correctly, <strong>NOUS NAILS</strong> is designed to be a damage-free alternative to traditional gel manicures.</p>"
+          }
+        },
+        "faq_block_twM3Mm": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Can I shower or wash dishes?",
+            "answer": "<p>Yes. Once fully cured, your nails are water-resistant and made for everyday wear. We do recommend to avoid taking a bath or applying oils at least 1 hour after application.</p>"
+          }
+        },
+        "faq_block_k4iYA9": {
+          "type": "faq_block",
+          "settings": {
+            "question": "Can I apply cuticle oil?",
+            "answer": "<p>Applying an excess amount of oils to the cuticles may lift the edges prematurely.&nbsp;</p>"
+          }
         }
       },
       "block_order": [
@@ -280,52 +353,11 @@
         "faq_block_3rGCJV",
         "faq_block_URhXE3",
         "faq_block_dYbTQj",
-        "faq_block_EgWMT9"
-      ],
-      "name": "FAQ Section",
-      "settings": {
-        "color_scheme": "",
-        "heading": "Application & Wear",
-        "page": ""
-      }
-    },
-    "hae_faqs_3mEEKA": {
-      "type": "hae-faqs",
-      "blocks": {
-        "faq_block_WLpRxf": {
-          "type": "faq_block",
-          "settings": {
-            "question": "How do I remove NOUS NAILS?",
-            "answer": "<p>Apply <a href=\"/products/ctrl-delete-nail-remover-serum\" title=\"Ctrl+Delete Vitamin Serum Remover\">Ctrl+Delete Vitamin Serum</a> around the edges of each nail. Let sit for 30-60 secs. Gently lift the strip using the wooden stick as the serum works underneath. Never force or peel the strips off.</p>"
-          }
-        },
-        "faq_block_87WbcU": {
-          "type": "faq_block",
-          "settings": {
-            "question": "Will these damage my nails?",
-            "answer": "<p>No. When applied and removed correctly, <strong>NOUS NAILS</strong> is designed to be a damage-free alternative to traditional gel manicures.</p>"
-          }
-        },
-        "faq_block_pnpCGV": {
-          "type": "faq_block",
-          "settings": {
-            "question": "Can I shower or wash dishes?",
-            "answer": "<p>Yes. Once fully cured, your nails are water-resistant and made for everyday wear. We do recommend to avoid taking a bath or applying oils at least 1 hour after application.</p>"
-          }
-        },
-        "faq_block_f8BxHe": {
-          "type": "faq_block",
-          "settings": {
-            "question": "Can I apply cuticle oil?",
-            "answer": "<p>Applying an excess amount of oils to the cuticles may lift the edges prematurely.&nbsp;</p>"
-          }
-        }
-      },
-      "block_order": [
-        "faq_block_WLpRxf",
-        "faq_block_87WbcU",
-        "faq_block_pnpCGV",
-        "faq_block_f8BxHe"
+        "faq_block_EgWMT9",
+        "faq_block_imHXLb",
+        "faq_block_7zHrJa",
+        "faq_block_twM3Mm",
+        "faq_block_k4iYA9"
       ],
       "name": "FAQ Section",
       "settings": {
@@ -378,43 +410,6 @@
         "heading": "Affiliate Program",
         "page": ""
       }
-    },
-    "hae_faqs_6hyjMK": {
-      "type": "hae-faqs",
-      "blocks": {
-        "faq_block_k7RVwf": {
-          "type": "faq_block",
-          "settings": {
-            "question": "Are NOUS NAILS vegan and cruelty-free?",
-            "answer": "<p>Yes. <strong>NOUS NAILS</strong> are vegan and cruelty-free.</p>"
-          }
-        },
-        "faq_block_LkqiVf": {
-          "type": "faq_block",
-          "settings": {
-            "question": "Are your products HEMA-free?",
-            "answer": "<p>No Nasties, Just Nail Magic. <strong>NOUS NAILS</strong> left out the top 10 most questionable ingredients—so you can shine without worry. That means no formaldehyde, HEMA, DBP, TPHP, or toluene. Ever.</p>"
-          }
-        },
-        "faq_block_adWKPa": {
-          "type": "faq_block",
-          "settings": {
-            "question": "How can I contact NOUS NAILS?",
-            "answer": "<p>✱ For general questions, use our <a href=\"/pages/contact\" title=\"Contact\">contact form</a> or email <a href=\"mailto:hello@nousnails.com\" title=\"mailto:hello@nousnails.com\">hello@nousnails.com</a>.<br/>✱ For PR, partnerships, or wholesale inquiries, email <a href=\"mailto:partnerships@nousnails.com\" title=\"mailto:partnerships@nousnails.com\">partnerships@nousnails.com</a>.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "faq_block_k7RVwf",
-        "faq_block_LkqiVf",
-        "faq_block_adWKPa"
-      ],
-      "name": "FAQ Section",
-      "settings": {
-        "color_scheme": "",
-        "heading": "General",
-        "page": ""
-      }
     }
   },
   "order": [
@@ -422,9 +417,8 @@
     "hae_faqs_aLUQh6",
     "hae_faqs_7indUi",
     "hae_faqs_t6UT8e",
+    "hae_faqs_6hyjMK",
     "hae_faqs_rafz9D",
-    "hae_faqs_3mEEKA",
-    "hae_faqs_3CJB7y",
-    "hae_faqs_6hyjMK"
+    "hae_faqs_3CJB7y"
   ]
 }
