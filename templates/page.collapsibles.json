@@ -31,6 +31,13 @@
             "answer": "<p>Orders are typically processed within <strong>1–2 business days</strong>. Once your order ships, you will receive a tracking number via email.</p>"
           }
         },
+        "faq_block_TXLABT": {
+          "type": "faq_block",
+          "settings": {
+            "question": "What is your Holiday Shipping cut off?",
+            "answer": "<p>Place your order by <strong>Dec 15</strong> to ensure delivery by Christmas for contiguous United States (48 states).</p><p>If you live in noncontiguous U.S. states such as Hawaii and Alaska, please place your order by <strong>Dec 7 </strong>to ensure ample delivery time by the Holidays.</p>"
+          }
+        },
         "faq_block_M6A9iw": {
           "type": "faq_block",
           "settings": {
@@ -62,6 +69,7 @@
       },
       "block_order": [
         "faq_block_XJjWNn",
+        "faq_block_TXLABT",
         "faq_block_M6A9iw",
         "faq_block_b3aVh7",
         "faq_block_dr368i",
