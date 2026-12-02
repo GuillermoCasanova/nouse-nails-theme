@@ -63,8 +63,8 @@
           "type": "collection",
           "settings": {
             "color_scheme": "scheme-a1f75e04-1da9-4fbd-831b-96f4b8dc69e2",
-            "collection_url": "https://nousnails.com/apps/boxi/box-builder/3532",
-            "headline": "Buy More, Save More",
+            "collection_url": "shopify://collections/new-arrivals",
+            "headline": "Buy 4, Get 1 Free",
             "button_text": "Shop",
             "media_type": "image",
             "video_url": "",
