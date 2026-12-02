@@ -34,7 +34,7 @@
         "faq_block_TXLABT": {
           "type": "faq_block",
           "settings": {
-            "question": "What is your Holiday Shipping cut off?",
+            "question": "When should I order to receive by Christmas?",
             "answer": "<p>Place your order by <strong>Dec 15</strong> to ensure delivery by Christmas for contiguous United States (48 states).</p><p>If you live in noncontiguous U.S. states such as Hawaii and Alaska, please place your order by <strong>Dec 7 </strong>to ensure ample delivery time by the Holidays.</p>"
           }
         },
