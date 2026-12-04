@@ -41,7 +41,8 @@
           "settings": {
             "show_dynamic_checkout": true,
             "show_gift_card_recipient": true,
-            "subscription_policy_page": "terms-of-service"
+            "subscription_consent": "",
+            "subscription_policy_page": "cancellation-policy"
           }
         },
         "bold_subscriptions_bsub_widget_block_3nJ3hM": {
@@ -156,7 +157,7 @@
         "eyebrow_eXfEid": {
           "type": "eyebrow",
           "settings": {
-            "text": "Salon Quality Nails in 3 Easy Steps",
+            "text": "NOUS NAILS | Pronounced Like \"/nu/\"",
             "text_size": "text-size-medium"
           }
         },
@@ -170,7 +171,7 @@
         "text_f6Pdp7": {
           "type": "text",
           "settings": {
-            "text": "<p>Did you know the average woman spends $2,160 & 48 hours a year on nails? Save your money and your time—with NOUS. It’s the <em><strong>NOUS way of doing things.</strong></em></p>",
+            "text": "<p>Did you know the average woman spends $2,160 & 48 hours a year on nails? Save your money and your time—with <strong>NOUS NAILS</strong>. It’s the <em><strong>NOUS way of doing things.</strong></em></p>",
             "text_size": "text-size-medium"
           }
         },
@@ -242,6 +243,7 @@
         "media_aspect_ratio": "1/1",
         "image": "shopify://shop_images/Step-by-Step-Reel-1x1_Cover_Photo.png",
         "video_url": "https://cdn.shopify.com/videos/c/o/v/89f4b8510ab54e1cad1767b44fa6ade4.mov",
+        "video_caption": "",
         "video_poster": "shopify://shop_images/Step-by-Step-Reel-1x1_Cover_Photo.png"
       }
     },
@@ -268,7 +270,7 @@
             "color_scheme": "",
             "richtext_heading": "What’s Included In The Box",
             "heading_size": "headline-style-h3",
-            "richtext_content": "<p>✱ <strong>30 Nail Strips (2 Full Sets)</strong><br/>Included in the box are 30 nail strips that can last you up to 14 days (or more!) with the right care – click here for tips & tricks.<br/><br/>✱ <strong>Multi-Usage Wooden Tool</strong><br/>This wooden tool does it all—use the flat end to seal edges before curing, and the pointed end to gently lift nails for removal. For best results, pair with our nail remover.<br/><br/>✱ <strong>Nail File</strong><br/>Cure, file, slay. That’s the routine.</p>",
+            "richtext_content": "<p>✱ <strong>30 NOUS NAILS Strips (2 Full Sets)</strong><br/>Included in the box are 30 nail strips that can last you up to 14 days (or more!) with the right care – click here for tips & tricks.<br/><br/>✱ <strong>Multi-Usage Wooden Tool</strong><br/>This wooden tool does it all—use the flat end to seal edges before curing, and the pointed end to gently lift nails for removal. For best results, pair with our nail remover.<br/><br/>✱ <strong>Nail File</strong><br/>Cure, file, slay. That’s the routine.</p>",
             "text_size": "text-size-large",
             "padding_size": "section-padding-main"
           }

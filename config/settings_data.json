@@ -533,7 +533,7 @@
       "announcement-bar": {
         "type": "announcement-bar",
         "settings": {
-          "announcement_text": "<p><a href=\"/collections/new-arrivals\" title=\"New Arrivals\">Drop II: Bright Future Collection Is Here</a>  | Free U.S. Shipping Over $30+</p>",
+          "announcement_text": "<p>🫨 Buy 4, Get 1 Free until Dec 15 | Free U.S. Shipping Over $30+</p>",
           "color_scheme": "scheme-cc80f6b4-b558-4219-8256-b69a754c7c0a",
           "show_close_button": true
         }
@@ -789,6 +789,11 @@
       },
       "2647664283302970701": {
         "type": "shopify://apps/cookiebot-cmp/blocks/uc-banner/42d95aba-03be-478d-adf0-7bb4f5efae78",
+        "disabled": false,
+        "settings": {}
+      },
+      "11560147490181472608": {
+        "type": "shopify://apps/rivo-loyalty-rewards-referrals/blocks/app-embed/580e9665-b2cd-4dbc-b6ba-6445ac9e6871",
         "disabled": false,
         "settings": {}
       }

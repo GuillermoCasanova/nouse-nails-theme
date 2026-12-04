@@ -15,10 +15,10 @@
       "settings": {
         "color_scheme": "",
         "header-text": "<p>15-min gel nails without damage or <em>small talk</em> ☻</p>",
-        "button-text": "Shop Now",
+        "button-text": "Shop Nous Nails",
         "button-url": "shopify://collections/new-arrivals",
         "media_type": "image",
-        "hero-image": "shopify://shop_images/Group_8.png",
+        "hero-image": "shopify://shop_images/Group_10.png",
         "video_url": "",
         "video_caption": "",
         "show_sticker": true,
@@ -31,7 +31,16 @@
       "name": "News ticker banner",
       "settings": {
         "color_scheme": "scheme-cc80f6b4-b558-4219-8256-b69a754c7c0a",
-        "text": "15-minutes. Clean Alternative. Damage-free."
+        "text": "Give the Gift of 💅 Buy 4, Get 1 Free"
+      }
+    },
+    "hae_marquee_banner_qecYUT": {
+      "type": "hae-marquee-banner",
+      "disabled": true,
+      "name": "News ticker banner",
+      "settings": {
+        "color_scheme": "scheme-cc80f6b4-b558-4219-8256-b69a754c7c0a",
+        "text": "15-minutes. Clean Alternative. Damage-free. NOUS NAILS."
       }
     },
     "collection_qMBnrM": {
@@ -54,8 +63,8 @@
           "type": "collection",
           "settings": {
             "color_scheme": "scheme-a1f75e04-1da9-4fbd-831b-96f4b8dc69e2",
-            "collection_url": "https://nousnails.com/apps/boxi/box-builder/3532",
-            "headline": "Buy More, Save More",
+            "collection_url": "shopify://collections/new-arrivals",
+            "headline": "Buy 4, Get 1 Free",
             "button_text": "Shop",
             "media_type": "image",
             "video_url": "",
@@ -77,7 +86,7 @@
             "video_caption": "",
             "image": "shopify://shop_images/Screenshot_2026-09-15_at_9.36.22_AM.png",
             "floating_sticker": "sun-blue",
-            "sticker_color": "#FF8FE7"
+            "sticker_color": "#ff8fe7"
           }
         }
       },
@@ -94,7 +103,7 @@
         "eyebrow_F8CptN": {
           "type": "eyebrow",
           "settings": {
-            "text": "The Nous Way",
+            "text": "NOUS NAILS | Pronounced Like \"/nu/\"",
             "text_size": "text-size-medium"
           }
         },
@@ -108,7 +117,7 @@
         "text_BkXNpA": {
           "type": "text",
           "settings": {
-            "text": "<p>Did you know the average woman spends $2,160 & 48 hours a year on nails? Save your money and your time—with NOUS. It’s the <em><strong>NOUS way of doing things.</strong></em></p>",
+            "text": "<p>Did you know the average woman spends $2,160 & 48 hours a year on nails? Save your money and your time—with <strong>NOUS NAILS</strong>. It’s the <em><strong>NOUS way of doing things.</strong></em></p>",
             "text_size": "text-size-large"
           }
         },
@@ -331,7 +340,7 @@
             "color_scheme": "scheme-2119b851-9410-4357-b9dd-7adf10307b8e",
             "callout_image": "shopify://shop_images/Star_Shape.svg",
             "callout_header": "Clean Alternative",
-            "callout_text": "<p>No Nasties, Just Nail Magic. We left out the top 10 most questionable ingredients—so you can shine without worry. That means no formaldehyde, HEMA, DBP, TPHP, or toluene. Ever.</p>",
+            "callout_text": "<p>We left out the <strong>top</strong> <strong>10 nail nasties</strong> and use ingredients that <strong>meet EU cosmetic safety</strong> standards, so you can shine without worry. That means no formaldehyde, HEMA, DBP, TPHP, or toluene. Ever.</p>",
             "text_size": "text-size-main"
           }
         },
@@ -364,9 +373,9 @@
       "name": "About and 3 callouts",
       "settings": {
         "color_scheme": "scheme-e24c36e3-6758-46b1-b6d4-c5f5b5a35c26",
-        "subtitle": "A Nous Standard in Nail Beauty.",
+        "subtitle": "The Nous Standard in Nail Beauty.",
         "headline_size": "headline-style-h4",
-        "text": "<p>We’re building a future where nail care is clean, expressive, and affordable. Our gel strips skip the toxins, cost less, and save you time—because beauty shouldn’t come at your health or schedule.</p>",
+        "text": "<p><strong>NOUS NAILS </strong>is building a future where nail care is clean, expressive, and affordable. Our gel strips skip the toxins, cost less, and save you time—because beauty shouldn’t come at your health or schedule.</p>",
         "text_size": "text-size-x-large",
         "button_text_1": "HOW TO APPLY NAILS",
         "button_link_1": "how-to",
@@ -380,7 +389,7 @@
         "faq_block_jRAPtz": {
           "type": "faq_block",
           "settings": {
-            "question": "How long do they last?",
+            "question": "How long does NOUS NAILS last?",
             "answer": "<p>Up to 14 days of chip-free shine. For best results, use the prep pad, apply on dry nails, and avoid oils or baths for 1-2 hours after. They’re tough enough for everyday life—like a screen protector for your nails.</p>"
           }
         },
@@ -395,21 +404,21 @@
           "type": "faq_block",
           "settings": {
             "question": "Are these a clean alternative?",
-            "answer": "<p>Yes! We skip the top 10 questionable ingredients—no HEMA, DBP, TPHP, toluene, or formaldehyde. Clean, safe, and worry-free.</p>"
+            "answer": "<p>Yes! <strong>NOUS NAILS</strong> skip the top 10 questionable ingredients—no HEMA, DBP, TPHP, toluene, or formaldehyde. Clean, safe, and worry-free. We're also EU compliant safe too ☻</p>"
           }
         },
         "faq_block_QL3tzy": {
           "type": "faq_block",
           "settings": {
             "question": "How do I remove them?",
-            "answer": "<p>Gently lift with the provided wooden stick. For ideal results, use our <a href=\"/products/ctrl-delete-nail-remover-serum\" title=\"Ctrl+Delete Vitamin Serum Remover\">Ctrl+Delete Vitamin Remover Serum</a> for easy melt-off-the-nail removal. </p><p>No damage, just nourished nails underneath.</p>"
+            "answer": "<p>Gently lift with the provided wooden stick. For ideal results, use our <a href=\"/products/ctrl-delete-nail-remover-serum\" title=\"Ctrl+Delete Vitamin Serum Remover\">Ctrl+Delete Vitamin Remover Serum</a> for easy melt-off-the-nail removal.&nbsp;</p><p>No damage, just nourished nails underneath.</p>"
           }
         },
         "faq_block_N3AeaJ": {
           "type": "faq_block",
           "settings": {
             "question": "Do they really protect my nails?",
-            "answer": "<p>Yes! They act like a screen protector for your nails—shielding against chips and breaks while helping weak or brittle nails grow stronger, all with zero damage on removal.</p>"
+            "answer": "<p>Yes! <strong>NOUS NAILS</strong> act like a screen protector for your nails—shielding against chips and breaks while helping weak or brittle nails grow stronger, all with zero damage on removal.</p>"
           }
         }
       },
@@ -522,6 +531,7 @@
   "order": [
     "hae_hero_JXfJYD",
     "hae_marquee_banner_QJ6KwN",
+    "hae_marquee_banner_qecYUT",
     "collection_qMBnrM",
     "hae_featured_collections_n8rk6P",
     "hae_image_with_text_cijUpU",
