@@ -995,7 +995,7 @@ class VariantSelects extends HTMLElement {
       const swatchValue = target.selectedOptions[0].dataset.optionSwatchValue;
       const selectedDropdownSwatchValue = target
         .closest('.product-form__input')
-        .querySelector('[data-selected-value] > .swatch');
+        ?.querySelector('[data-selected-value] > .swatch');
       if (!selectedDropdownSwatchValue) return;
       if (swatchValue) {
         selectedDropdownSwatchValue.style.setProperty(
@@ -1017,9 +1017,9 @@ class VariantSelects extends HTMLElement {
       );
     } else if (tagName === 'INPUT' && target.type === 'radio') {
       const selectedSwatchValue = target
-        .closest(`.product-form__input`)
-        .querySelector('[data-selected-value]');
-      if (selectedSwatchValue) selectedSwatchValue.innerHTML = value;
+        .closest('.product-form__input')
+        ?.querySelector('[data-selected-value]');
+      if (selectedSwatchValue) selectedSwatchValue.innerHTML = target.value;
     }
   }
 

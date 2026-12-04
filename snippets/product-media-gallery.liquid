@@ -51,11 +51,11 @@
     slides-per-view='1.15'
     space-between='20'
     centered-slides='false'
-    loop='true'
-    desktop-loop='true'
+    loop='{% if media_count > 1 %}true{% else %}false{% endif %}'
+    desktop-loop='{% if media_count > 1 %}true{% else %}false{% endif %}'
     autoplay='false'
-    show-navigation='true'
-    show-pagination='true'
+    show-navigation='{% if media_count > 1 %}true{% else %}false{% endif %}'
+    show-pagination='{% if media_count > 1 %}true{% else %}false{% endif %}'
     desktop-slides-per-view='1'
     effect='slide'
     desktop-effect='fade'
@@ -142,23 +142,25 @@
           {%- endunless -%}
         {%- endfor -%}
       </div>
-      <div class='product-media-gallery__navigation'>
-        <button
-          class='product-media-gallery__nav-button swiper-slideshow__nav-button swiper-slideshow__nav-button--prev'
-          aria-label='Previous slide'
-        >
-          {% render 'icon-chevron-left' %}
-        </button>
-        <button
-          class='product-media-gallery__nav-button swiper-slideshow__nav-button swiper-slideshow__nav-button--next'
-          aria-label='Next slide'
-        >
-          {% render 'icon-chevron-right' %}
-        </button>
-      </div>
-      <div
-        class='product-media-gallery__pagination swiper-slideshow__pagination'
-      ></div>
+      {%- if media_count > 1 -%}
+        <div class='product-media-gallery__navigation'>
+          <button
+            class='product-media-gallery__nav-button swiper-slideshow__nav-button swiper-slideshow__nav-button--prev'
+            aria-label='Previous slide'
+          >
+            {% render 'icon-chevron-left' %}
+          </button>
+          <button
+            class='product-media-gallery__nav-button swiper-slideshow__nav-button swiper-slideshow__nav-button--next'
+            aria-label='Next slide'
+          >
+            {% render 'icon-chevron-right' %}
+          </button>
+        </div>
+        <div
+          class='product-media-gallery__pagination swiper-slideshow__pagination'
+        ></div>
+      {%- endif -%}
     </div>
   </swiper-slideshow>
 
