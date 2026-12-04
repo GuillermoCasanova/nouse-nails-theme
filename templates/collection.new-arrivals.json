@@ -74,6 +74,12 @@
             "controls": false
           }
         },
+        "product_mmfQdY": {
+          "type": "product",
+          "settings": {
+            "product": "nous-gift-card"
+          }
+        },
         "product_Lcb7Kr": {
           "type": "product",
           "settings": {
@@ -84,12 +90,6 @@
           "type": "product",
           "settings": {
             "product": "birthday-cake"
-          }
-        },
-        "product_aqJJXK": {
-          "type": "product",
-          "settings": {
-            "product": "brick-butter"
           }
         }
       },
@@ -103,9 +103,9 @@
         "product_rEykNc",
         "product_A7gqCT",
         "video_embed_qYWbdf",
+        "product_mmfQdY",
         "product_Lcb7Kr",
-        "product_YtMxDd",
-        "product_aqJJXK"
+        "product_YtMxDd"
       ],
       "name": "Dynamic Collection Grid",
       "settings": {
