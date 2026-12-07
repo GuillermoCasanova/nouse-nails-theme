@@ -59,7 +59,8 @@
   letter-spacing: 0;
 }
 
-.product-section .gift-card-denominations__input:checked
+.product-section
+  .gift-card-denominations__input:checked
   + .gift-card-denominations__option {
   background: rgb(var(--color-text-1));
   color: rgb(var(--color-background));
@@ -71,6 +72,7 @@
   max-width: 44rem;
   margin: var(--space-3) auto var(--space-2);
   text-align: left;
+  margin-left: 0;
 }
 
 .gift-card-recipient > input[type='checkbox'] {
@@ -199,7 +201,9 @@
   font-family: inherit;
   font-size: var(--text-size-main);
   line-height: 1.4;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .gift-card-recipient__textarea {

@@ -309,10 +309,22 @@ quick-add-modal .product__info-container {
     grid-template-rows: 1fr;
   }
 
-  quick-add-modal media-gallery .product-media-gallery__main {
+  quick-add-modal media-gallery.product-media-gallery--single {
+    grid-template-columns: 1fr !important;
+  }
+
+  quick-add-modal media-gallery:not(.product-media-gallery--single) .product-media-gallery__main {
     grid-column: 2 !important;
     grid-row: 1;
     margin-bottom: 0;
+  }
+
+  quick-add-modal media-gallery.product-media-gallery--single .product-media-gallery__main {
+    grid-column: 1 !important;
+    grid-row: 1;
+    margin-bottom: 0;
+    margin-right: 0;
+    width: 100%;
   }
 
   quick-add-modal media-gallery .product-media-gallery__thumbnails {

@@ -35,7 +35,7 @@
 <media-gallery
   id='MediaGallery-{{ section.id }}'
   role='region'
-  class='product__column-sticky'
+  class='product__column-sticky{% if media_count == 1 %} product-media-gallery--single{% endif %}'
   aria-label='{{ 'products.product.media.gallery_viewer' | t }}'
   data-desktop-layout='columns'
   data-zoom-behavior='{{ zoom_behavior }}'
@@ -46,6 +46,37 @@
     role='status'
   ></div>
 
+  {%- if media_count == 1 -%}
+    {%- liquid
+      assign single_media = product.selected_or_first_available_variant.featured_media
+      if single_media == null
+        assign single_media = product.media.first
+      endif
+    -%}
+    {%- if single_media != null -%}
+      <div class='product-media-gallery__main product-media-gallery__main--single'>
+        <div class='product__media-item-wrapper'>
+          {% render 'product-thumbnail',
+            media: single_media,
+            media_count: media_count,
+            position: 1,
+            desktop_layout: 'columns',
+            mobile_layout: section.settings.mobile_thumbnails,
+            loop: false,
+            modal_id: section.id,
+            xr_button: true,
+            media_width: media_width,
+            media_fit: section.settings.media_fit,
+            constrain_to_viewport: section.settings.constrain_to_viewport,
+            lazy_load: false,
+            zoom: true,
+            a11y: true,
+            aspect_ratio: media_aspect_ratio
+          %}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- else -%}
   <swiper-slideshow
     class='product-media-gallery__main'
     slides-per-view='1.15'
@@ -206,6 +237,7 @@
       </div>
     </div>
   </swiper-slideshow>
+  {%- endif -%}
 </media-gallery>
 {% comment %}
 
