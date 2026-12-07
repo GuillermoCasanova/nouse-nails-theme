@@ -153,7 +153,8 @@
   height: auto;
   max-width: 65rem;
   width: calc(100% - var(--space-4));
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   transform: scale(0.95);
   transition: transform 0.3s ease;
 }
@@ -177,7 +178,7 @@
 /* Content info wrapper */
 .quick-add-modal__content-info {
   display: flex;
-  height: 100%;
+  height: auto;
   padding: var(--space-4);
 }
 
@@ -284,18 +285,18 @@ quick-add-modal .product__info-wrapper {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  height: 100%;
+  height: auto;
 }
 
 @media screen and (min-width: 750px) {
   quick-add-modal .product__info-wrapper {
     order: 0;
-    justify-content: center;
+    justify-content: flex-start;
   }
 }
 
 quick-add-modal .product__info-container {
-  height: 100%;
+  height: auto;
 }
 
 /*------------------------------------*\
@@ -326,7 +327,13 @@ quick-add-modal .product__title-wrapper {
 
 quick-add-modal .product-form {
   margin-bottom: 0;
-  margin-top: auto;
+  margin-top: var(--space-3);
+}
+
+quick-add-modal .product-form > .form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 /*------------------------------------*\
@@ -374,6 +381,81 @@ quick-add-modal .tabbed-interface .tabbed-interface__panel {
 
 quick-add-modal .tabbed-interface__quick-add-view-more-link {
   display: block;
+}
+
+/*------------------------------------*\
+  #Gift card quick view (brand tokens on modal shell)
+\*------------------------------------*/
+
+quick-add-modal .gift-card-denominations,
+.quick-add-modal .gift-card-denominations {
+  margin: 0;
+  max-width: 100%;
+  color: rgb(var(--color-brand-2));
+}
+
+quick-add-modal .gift-card-denominations__fieldset,
+.quick-add-modal .gift-card-denominations__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+quick-add-modal .gift-card-denominations__option,
+.quick-add-modal .gift-card-denominations__option {
+  color: rgb(var(--color-brand-2)) !important;
+  border-color: rgb(var(--color-brand-2)) !important;
+  background-color: transparent !important;
+}
+
+quick-add-modal .gift-card-denominations__input:checked + .gift-card-denominations__option,
+.quick-add-modal .gift-card-denominations__input:checked + .gift-card-denominations__option {
+  background-color: rgb(var(--color-brand-2)) !important;
+  color: rgb(var(--color-brand-1)) !important;
+  border-color: rgb(var(--color-brand-2)) !important;
+}
+
+quick-add-modal .gift-card-recipient,
+.quick-add-modal .gift-card-recipient {
+  display: block !important;
+  max-width: 100%;
+  color: rgb(var(--color-brand-2));
+}
+
+quick-add-modal .gift-card-recipient .recipient-checkbox,
+quick-add-modal .gift-card-recipient__label,
+quick-add-modal .gift-card-recipient__hint,
+.quick-add-modal .gift-card-recipient .recipient-checkbox,
+.quick-add-modal .gift-card-recipient__label,
+.quick-add-modal .gift-card-recipient__hint {
+  color: rgb(var(--color-brand-2));
+}
+
+quick-add-modal .gift-card-recipient .recipient-checkbox__box,
+quick-add-modal .gift-card-recipient__input,
+quick-add-modal .gift-card-recipient__textarea,
+.quick-add-modal .gift-card-recipient .recipient-checkbox__box,
+.quick-add-modal .gift-card-recipient__input,
+.quick-add-modal .gift-card-recipient__textarea {
+  border-color: rgb(var(--color-brand-2));
+  color: rgb(var(--color-brand-2));
+}
+
+quick-add-modal .gift-card-recipient > input[type='checkbox']:checked + .recipient-checkbox .recipient-checkbox__box,
+.quick-add-modal .gift-card-recipient > input[type='checkbox']:checked + .recipient-checkbox .recipient-checkbox__box {
+  background: rgb(var(--color-brand-2));
+}
+
+quick-add-modal .gift-card-recipient__squiggle-divider,
+.quick-add-modal .gift-card-recipient__squiggle-divider {
+  color: rgb(var(--color-brand-2));
+}
+
+quick-add-modal .gift-card-recipient__input::placeholder,
+quick-add-modal .gift-card-recipient__textarea::placeholder,
+.quick-add-modal .gift-card-recipient__input::placeholder,
+.quick-add-modal .gift-card-recipient__textarea::placeholder {
+  color: rgba(var(--color-brand-2), 0.45);
 }
 
 /*------------------------------------*\

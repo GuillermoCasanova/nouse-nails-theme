@@ -526,42 +526,6 @@ shopify-payment-terms {
 }
 
 /*------------------------------------*\
-    #Product Recipient Form
-  \*------------------------------------*/
-
-/* Gift card recipient form — see buy-buttons.liquid for live PDP styles */
-.gift-card-recipient.gift-card-recipient {
-  display: block;
-  position: relative;
-  max-width: 44rem;
-  margin: var(--space-3) auto var(--space-2);
-}
-
-.gift-card-recipient .recipient-fields__field {
-  margin: 0 0 var(--space-4);
-}
-
-.js .gift-card-recipient .recipient-fields {
-  display: none;
-}
-
-.gift-card-recipient
-  > input[type='checkbox']:checked
-  ~ .recipient-fields {
-  display: block;
-}
-
-.gift-card-recipient ul {
-  line-height: calc(1 + 0.6 / var(--font-body-scale));
-  padding-left: var(--space-4);
-  text-align: left;
-}
-
-.gift-card-recipient .error-message::first-letter {
-  text-transform: capitalize;
-}
-
-/*------------------------------------*\
 #Sold Out Badge
 \*------------------------------------*/
 

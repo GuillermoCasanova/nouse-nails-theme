@@ -1223,3 +1223,99 @@ button.loading .button_text {
   height: 3px;
   background: var(--color-primary);
 }
+
+/*------------------------------------*\
+  #Modal close hover
+\*------------------------------------*/
+
+.quick-add-modal__toggle,
+.product-popup-modal__toggle,
+.product-media-modal__toggle,
+.search-modal__close,
+.floating-cta-modal__close,
+.cart-drawer__close,
+.modal__close,
+.rivo-modal__close,
+.quantity-popover__info .button-close,
+body.template-product [aria-modal='true'] button[aria-label='Close dialog'] {
+  --modal-close-hover-circle-size: 2.75rem;
+}
+
+.quick-add-modal__toggle::before,
+.product-popup-modal__toggle::before,
+.product-media-modal__toggle::before,
+.search-modal__close::before,
+.floating-cta-modal__close::before,
+.cart-drawer__close::before,
+.modal__close::before,
+.rivo-modal__close::before,
+.quantity-popover__info .button-close::before,
+body.template-product
+  [aria-modal='true']
+  button[aria-label='Close dialog']::before {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 50%;
+  content: '';
+  height: var(--modal-close-hover-circle-size);
+  left: 50%;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease;
+  width: var(--modal-close-hover-circle-size);
+  z-index: 0;
+}
+
+.quick-add-modal__toggle svg,
+.product-popup-modal__toggle svg,
+.product-media-modal__toggle .icon,
+.search-modal__close svg,
+.floating-cta-modal__close svg,
+.cart-drawer__close svg,
+.modal__close svg,
+.quantity-popover__info .button-close svg,
+body.template-product
+  [aria-modal='true']
+  button[aria-label='Close dialog']
+  svg {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .quick-add-modal__toggle:hover::before,
+  .quick-add-modal__toggle:focus-visible::before,
+  .product-popup-modal__toggle:hover::before,
+  .product-popup-modal__toggle:focus-visible::before,
+  .product-media-modal__toggle:hover::before,
+  .product-media-modal__toggle:focus-visible::before,
+  .search-modal__close:hover::before,
+  .search-modal__close:focus-visible::before,
+  .floating-cta-modal__close:hover::before,
+  .floating-cta-modal__close:focus-visible::before,
+  .cart-drawer__close:hover::before,
+  .cart-drawer__close:focus-visible::before,
+  .modal__close:hover::before,
+  .modal__close:focus-visible::before,
+  .rivo-modal__close:hover::before,
+  .rivo-modal__close:focus-visible::before,
+  .quantity-popover__info .button-close:hover::before,
+  .quantity-popover__info .button-close:focus-visible::before,
+  body.template-product
+    [aria-modal='true']
+    button[aria-label='Close dialog']:hover::before,
+  body.template-product
+    [aria-modal='true']
+    button[aria-label='Close dialog']:focus-visible::before {
+    opacity: 1;
+  }
+
+  .quantity-popover__info .button-close.button--tertiary:hover,
+  .quantity-popover__info .button-close.button--tertiary:focus-visible {
+    background-color: rgb(var(--color-base-accent-1));
+    border-color: rgb(var(--color-base-accent-1));
+    color: rgb(var(--color-base-text-1));
+  }
+}
