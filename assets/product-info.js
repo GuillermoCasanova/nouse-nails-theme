@@ -65,7 +65,10 @@ if (!customElements.get('product-info')) {
       initQuantityHandlers() {
         if (!this.quantityInput) return;
 
-        this.quantityForm = this.querySelector('.product-form__quantity');
+        this.quantityForm =
+          this.querySelector('.product-form__quantity-wrapper') ||
+          this.querySelector('.product-form__quantity') ||
+          this.querySelector(`#Quantity-Form-${this.dataset.section}`);
         if (!this.quantityForm) return;
 
         this.setQuantityBoundries();
@@ -221,76 +224,90 @@ if (!customElements.get('product-info')) {
 
       handleUpdateProductInfo(productUrl) {
         return html => {
-          const variant = this.getSelectedVariant(html);
+          try {
+            const variant = this.getSelectedVariant(html);
 
-          this.updateOptionValues(html);
-          this.updateURL(productUrl, variant?.id);
-          this.updateVariantInputs(variant?.id);
+            this.updateOptionValues(html);
+            this.updateURL(productUrl, variant?.id);
+            this.updateVariantInputs(variant?.id);
 
-          if (!variant) {
-            this.setUnavailable();
-            return;
-          }
-
-          this.updateMedia(html, variant?.featured_media?.id);
-
-          const updateSourceFromDestination = (
-            id,
-            shouldHide = source => false
-          ) => {
-            const source = html.getElementById(`${id}-${this.sectionId}`);
-            const destination = this.querySelector(
-              `#${id}-${this.dataset.section}`
-            );
-            if (source && destination) {
-              destination.innerHTML = source.innerHTML;
-              destination.classList.toggle('hidden', shouldHide(source));
+            if (!variant) {
+              this.setUnavailable();
+              return;
             }
-          };
 
-          updateSourceFromDestination('price');
-          updateSourceFromDestination('Sku', ({ classList }) =>
-            classList.contains('hidden')
-          );
-          updateSourceFromDestination(
-            'Inventory',
-            ({ innerText }) => innerText === ''
-          );
-          updateSourceFromDestination('Volume');
-          updateSourceFromDestination('Price-Per-Item', ({ classList }) =>
-            classList.contains('hidden')
-          );
+            this.updateMedia(html, variant?.featured_media?.id);
 
-          this.updateQuantityRules(this.sectionId, html);
-          this.querySelector(
-            `#Quantity-Rules-${this.dataset.section}`
-          )?.classList.remove('hidden');
-          this.querySelector(
-            `#Volume-Note-${this.dataset.section}`
-          )?.classList.remove('hidden');
+            const updateSourceFromDestination = (
+              id,
+              shouldHide = source => false
+            ) => {
+              const source = html.getElementById(`${id}-${this.sectionId}`);
+              const destination = this.querySelector(
+                `#${id}-${this.dataset.section}`
+              );
+              if (source && destination) {
+                destination.innerHTML = source.innerHTML;
+                destination.classList.toggle('hidden', shouldHide(source));
+              }
+            };
 
-          this.productForm?.toggleSubmitButton(
-            html
-              .getElementById(`ProductSubmitButton-${this.sectionId}`)
-              ?.hasAttribute('disabled') ?? true,
-            window.variantStrings.soldOut
-          );
+            updateSourceFromDestination('price');
+            updateSourceFromDestination('Sku', ({ classList }) =>
+              classList.contains('hidden')
+            );
+            updateSourceFromDestination(
+              'Inventory',
+              ({ innerText }) => innerText === ''
+            );
+            updateSourceFromDestination('Volume');
+            updateSourceFromDestination('Price-Per-Item', ({ classList }) =>
+              classList.contains('hidden')
+            );
 
-          publish(PUB_SUB_EVENTS.variantChange, {
-            data: {
-              sectionId: this.sectionId,
-              html,
-              variant,
-            },
-          });
+            this.updateQuantityRules(this.sectionId, html);
+            this.querySelector(
+              `#Quantity-Rules-${this.dataset.section}`
+            )?.classList.remove('hidden');
+            this.querySelector(
+              `#Volume-Note-${this.dataset.section}`
+            )?.classList.remove('hidden');
+
+            this.productForm?.toggleSubmitButton(
+              html
+                .getElementById(`ProductSubmitButton-${this.sectionId}`)
+                ?.hasAttribute('disabled') ?? true,
+              window.variantStrings.soldOut
+            );
+
+            publish(PUB_SUB_EVENTS.variantChange, {
+              data: {
+                sectionId: this.sectionId,
+                html,
+                variant,
+              },
+            });
+          } catch (error) {
+            console.error(error);
+            this.productForm?.toggleSubmitButton(false);
+          }
         };
       }
 
       updateVariantInputs(variantId) {
-        this.querySelectorAll(
-          `#product-form-${this.dataset.section}, #product-form-installment-${this.dataset.section}`
-        ).forEach(productForm => {
-          const input = productForm.querySelector('input[name="id"]');
+        const formIds = [
+          `product-form-${this.dataset.section}`,
+          `product-form-installment-${this.dataset.section}`,
+          `product-form-sticky-${this.dataset.section}`,
+        ];
+
+        formIds.forEach(formId => {
+          const productForm =
+            document.getElementById(formId) ||
+            this.querySelector(`#${formId}`);
+          const input = productForm?.querySelector('input[name="id"]');
+          if (!input) return;
+
           input.value = variantId ?? '';
           input.dispatchEvent(new Event('change', { bubbles: true }));
         });
@@ -455,7 +472,7 @@ if (!customElements.get('product-info')) {
 
         this.querySelector(
           '.quantity__rules-cart .loading__spinner'
-        ).classList.remove('hidden');
+        )?.classList.remove('hidden');
         fetch(
           `${this.dataset.url}?variant=${currentVariantId}&section_id=${this.dataset.section}`
         )
@@ -471,17 +488,24 @@ if (!customElements.get('product-info')) {
           .finally(() =>
             this.querySelector(
               '.quantity__rules-cart .loading__spinner'
-            ).classList.add('hidden')
+            )?.classList.add('hidden')
           );
       }
 
       updateQuantityRules(sectionId, html) {
         if (!this.quantityInput) return;
-        this.setQuantityBoundries();
 
         const quantityFormUpdated = html.getElementById(
           `Quantity-Form-${sectionId}`
         );
+
+        if (!this.quantityForm || !quantityFormUpdated) {
+          this.setQuantityBoundries();
+          return;
+        }
+
+        this.setQuantityBoundries();
+
         const selectors = [
           '.quantity__input',
           '.quantity__rules',
