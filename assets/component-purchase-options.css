@@ -24,6 +24,7 @@
   color: rgb(var(--color-text-2));
   font-family: var(--text-font-family);
   font-size: var(--text-size-tiny);
+  width: 100%;
   line-height: var(--line-height-normal);
 }
 
