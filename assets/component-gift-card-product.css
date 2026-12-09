@@ -157,12 +157,30 @@
   color: rgb(var(--color-foreground));
   opacity: 0.55;
   line-height: 0;
+  overflow: hidden;
 }
 
 .gift-card-recipient__squiggle {
   display: block;
   width: 100%;
   height: 1.125rem;
+}
+
+.gift-card-recipient__squiggle-motion {
+  animation: gift-card-squiggle-wave 6s linear infinite;
+  will-change: transform;
+}
+
+@keyframes gift-card-squiggle-wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-card-recipient__squiggle-motion {
+    animation: none;
+  }
 }
 
 .js .gift-card-recipient .recipient-fields {
