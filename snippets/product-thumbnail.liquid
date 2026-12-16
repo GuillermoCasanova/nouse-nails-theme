@@ -104,21 +104,33 @@
 </noscript>
 
 {% if zoom == true %}
-  <span
-    class='product__media-icon  quick-add-hidden '
-    aria-hidden='true'
-  >
-    {%- liquid
-      case media.media_type
-        when 'video', 'external_video'
-          render 'icon-play'
-        when 'model'
-          render 'icon-3d-model'
-        else
-          render 'icon-zoom'
-      endcase
-    -%}
-  </span>
+  {% if media.media_type == 'image' %}
+    <button
+      type='button'
+      class='product__media-icon product__media-icon--zoom-control quick-add-hidden'
+      data-image-zoom-out
+      aria-label='Zoom out'
+      hidden
+    >
+      <span class='product__media-icon__graphic' aria-hidden='true'>
+        {%- render 'icon-zoom' -%}
+      </span>
+    </button>
+  {% else %}
+    <span
+      class='product__media-icon  quick-add-hidden '
+      aria-hidden='true'
+    >
+      {%- liquid
+        case media.media_type
+          when 'video', 'external_video'
+            render 'icon-play'
+          when 'model'
+            render 'icon-3d-model'
+        endcase
+      -%}
+    </span>
+  {% endif %}
 {%- endif -%}
 {%- render 'loading-spinner' -%}
 
@@ -127,7 +139,7 @@
   style='aspect-ratio: {{ aspect_ratio }};'
   {% if zoom == true and media.media_type == 'image' %}
     data-image-zoom-wrapper
-    data-zoom='{{ media.preview_image | image_url: width: 1024 }}'
+    data-zoom='{{ media.preview_image | image_url: width: 2048 }}'
   {% endif %}
 >
   <img

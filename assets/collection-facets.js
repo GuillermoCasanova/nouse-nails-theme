@@ -1,5 +1,7 @@
 (() => {
   const SECTION_SELECTOR = '[data-section-type="collection-template"]';
+  const COLLECTION_STATE_PREFIX = 'nouse:collection-state:';
+  const COLLECTION_RESTORE_KEY = 'nouse:collection-restore';
 
   class CollectionFacetsController {
     constructor(section) {
@@ -23,6 +25,97 @@
       window.addEventListener('popstate', this.handlePopState);
 
       this.updateUiState();
+      this.tryRestoreCollectionListState();
+    }
+
+    getCollectionStateKey() {
+      return COLLECTION_STATE_PREFIX + window.location.pathname + window.location.search;
+    }
+
+    saveCollectionListState() {
+      if (!this.productsContainer) return;
+      const key = this.getCollectionStateKey();
+      const scrollY =
+        window.pageYOffset || document.documentElement.scrollTop || 0;
+      const payload = {
+        scrollY,
+        html: this.productsContainer.innerHTML,
+        savedAt: Date.now(),
+      };
+
+      try {
+        sessionStorage.setItem(key, JSON.stringify(payload));
+        sessionStorage.setItem(COLLECTION_RESTORE_KEY, key);
+      } catch (error) {
+        try {
+          sessionStorage.setItem(key, JSON.stringify({ scrollY }));
+          sessionStorage.setItem(COLLECTION_RESTORE_KEY, key);
+        } catch (quotaError) {
+          // Ignore quota errors; browser back may still work via bfcache.
+        }
+      }
+    }
+
+    clearSavedCollectionListState() {
+      const key = this.getCollectionStateKey();
+      sessionStorage.removeItem(key);
+      const pending = sessionStorage.getItem(COLLECTION_RESTORE_KEY);
+      if (pending === key) {
+        sessionStorage.removeItem(COLLECTION_RESTORE_KEY);
+      }
+    }
+
+    isBackForwardNavigation() {
+      const entries = performance.getEntriesByType('navigation');
+      if (entries && entries[0] && entries[0].type) {
+        return entries[0].type === 'back_forward';
+      }
+      return false;
+    }
+
+    tryRestoreCollectionListState() {
+      if (!this.isBackForwardNavigation()) {
+        this.clearSavedCollectionListState();
+        return false;
+      }
+
+      const restoreKey = sessionStorage.getItem(COLLECTION_RESTORE_KEY);
+      if (!restoreKey || restoreKey !== this.getCollectionStateKey()) {
+        return false;
+      }
+
+      let data;
+      try {
+        data = JSON.parse(sessionStorage.getItem(restoreKey) || '');
+      } catch (error) {
+        sessionStorage.removeItem(COLLECTION_RESTORE_KEY);
+        sessionStorage.removeItem(restoreKey);
+        return false;
+      }
+
+      if (!data || typeof data !== 'object') {
+        return false;
+      }
+
+      sessionStorage.removeItem(COLLECTION_RESTORE_KEY);
+      sessionStorage.removeItem(restoreKey);
+
+      if (data.html && this.productsContainer) {
+        this.productsContainer.innerHTML = data.html;
+        this.updateUiState();
+      }
+
+      if (typeof data.scrollY === 'number') {
+        const targetY = Math.max(0, data.scrollY);
+        if ('scrollRestoration' in window.history) {
+          window.history.scrollRestoration = 'manual';
+        }
+        const applyScroll = () => window.scrollTo(0, targetY);
+        requestAnimationFrame(() => requestAnimationFrame(applyScroll));
+        window.addEventListener('load', applyScroll, { once: true });
+      }
+
+      return true;
     }
 
     get facetsWrapper() {
@@ -141,6 +234,20 @@
     }
 
     handleSectionClick(event) {
+      const productLink = event.target.closest('a[href*="/products/"]');
+      if (
+        productLink &&
+        !event.target.closest('[data-load-more]') &&
+        !event.target.closest('.quick-add__submit') &&
+        event.button === 0 &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.shiftKey &&
+        productLink.target !== '_blank'
+      ) {
+        this.saveCollectionListState();
+      }
+
       const toggleButton = event.target.closest('[data-facets-open]');
       if (toggleButton) {
         event.preventDefault();
@@ -270,6 +377,7 @@
 
     renderFromUrl(url, options = { updateHistory: true }) {
       if (!url) return;
+      this.clearSavedCollectionListState();
       const fetchUrl = new URL(url, window.location.origin);
       fetchUrl.searchParams.set('section_id', this.sectionId);
 
@@ -899,13 +1007,30 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function initCollectionSections() {
     document.querySelectorAll(SECTION_SELECTOR).forEach(section => {
       if (!section.__collectionFacetsController) {
         section.__collectionFacetsController = new CollectionFacetsController(
           section
         );
       }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initCollectionSections);
+
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      const pending = sessionStorage.getItem(COLLECTION_RESTORE_KEY);
+      if (pending) {
+        sessionStorage.removeItem(COLLECTION_RESTORE_KEY);
+        sessionStorage.removeItem(pending);
+      }
+      return;
+    }
+    initCollectionSections();
+    document.querySelectorAll(SECTION_SELECTOR).forEach(section => {
+      section.__collectionFacetsController?.tryRestoreCollectionListState();
     });
   });
 })();

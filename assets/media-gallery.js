@@ -11,8 +11,18 @@ if (!customElements.get('media-gallery')) {
         };
         this.mql = window.matchMedia('(min-width: 750px)');
         this.zoomBehavior = this.dataset.zoomBehavior || 'inside';
+        this._zoomInsideBusy = false;
+        this._zoomInsideTargetScale = 2.5;
+        this._zoomPointerStart = null;
+        this._zoomInsideReady = false;
 
         this._initImageZoom();
+        const mainSlideshow = this.querySelector('.product-media-gallery__main');
+        if (mainSlideshow) {
+          mainSlideshow.addEventListener('swiper:slideChange', () => {
+            this._closeAnyZoomInside();
+          });
+        }
         if (!this.elements.thumbnails) return;
 
         this.elements.viewer.addEventListener(
@@ -173,18 +183,58 @@ if (!customElements.get('media-gallery')) {
       }
 
       _initImageZoom() {
-        this.addEventListener('click', e => {
+        this.addEventListener('pointerdown', e => {
+          if (e.button !== 0) return;
           if (
             e.target.closest(
-              '.product-media-gallery__nav-button, .swiper-slideshow__nav-button'
+              '[data-image-zoom-out], .product-media-gallery__nav-button, .swiper-slideshow__nav-button, .product-media-gallery__thumbnails'
             )
           ) {
             return;
           }
-          if (e.target.closest('.product-media-gallery__thumbnails')) return;
 
           const wrapper = e.target.closest('[data-image-zoom-wrapper]');
-          if (!wrapper) return;
+          if (!wrapper || wrapper.classList.contains(
+            'product-media-gallery__zoom-inside--active'
+          )) {
+            return;
+          }
+
+          this._zoomPointerStart = {
+            x: e.clientX,
+            y: e.clientY,
+            wrapper,
+            pointerId: e.pointerId,
+          };
+        });
+
+        this.addEventListener('pointerup', e => {
+          if (
+            e.target.closest(
+              '[data-image-zoom-out], .product-media-gallery__nav-button, .swiper-slideshow__nav-button, .product-media-gallery__thumbnails'
+            )
+          ) {
+            this._zoomPointerStart = null;
+            return;
+          }
+
+          const start = this._zoomPointerStart;
+          this._zoomPointerStart = null;
+          if (!start || e.pointerId !== start.pointerId) return;
+
+          const wrapper =
+            e.target.closest('[data-image-zoom-wrapper]') || start.wrapper;
+          if (!wrapper || wrapper !== start.wrapper) return;
+          if (wrapper.classList.contains(
+            'product-media-gallery__zoom-inside--active'
+          )) {
+            return;
+          }
+
+          const dx = Math.abs(e.clientX - start.x);
+          const dy = Math.abs(e.clientY - start.y);
+          if (dx > 8 || dy > 8) return;
+
           const zoomUrl = wrapper.getAttribute('data-zoom');
           if (!zoomUrl) return;
           e.preventDefault();
@@ -193,126 +243,274 @@ if (!customElements.get('media-gallery')) {
           if (this.zoomBehavior === 'modal') {
             this._openZoomOverlay(zoomUrl);
           } else {
-            const wrapperToZoom = this._getVisibleZoomWrapper(wrapper, zoomUrl);
-            this._toggleZoomInside(wrapperToZoom || wrapper, zoomUrl);
+            this._openZoomInside(wrapper, zoomUrl, e);
+          }
+        });
+
+        this.addEventListener('click', e => {
+          const zoomOut = e.target.closest('[data-image-zoom-out]');
+          if (zoomOut) {
+            e.preventDefault();
+            e.stopPropagation();
+            const context = zoomOut.closest(
+              '.product__media-item-wrapper, .swiper-slide'
+            );
+            const wrapper = context?.querySelector(
+              '[data-image-zoom-wrapper].product-media-gallery__zoom-inside--active'
+            );
+            if (wrapper) this._closeZoomInside(wrapper);
           }
         });
       }
 
-      _getVisibleZoomWrapper(clickedWrapper, zoomUrl) {
-        const mainGallery = this.querySelector('.product-media-gallery__main');
-        if (!mainGallery) return null;
-        const activeSlide = mainGallery.querySelector('.swiper-slide-active');
-        if (!activeSlide) return null;
-        const activeWrapper = activeSlide.querySelector(
-          '[data-image-zoom-wrapper]'
-        );
-        if (
-          !activeWrapper ||
-          activeWrapper.getAttribute('data-zoom') !== zoomUrl
-        )
-          return null;
-        return activeWrapper;
+      _getProductMainSwiperEl() {
+        return this.querySelector('.product-media-gallery__main');
       }
 
-      _toggleZoomInside(wrapper, zoomUrl) {
-        if (
-          wrapper.classList.contains(
-            'product-media-gallery__zoom-inside--active'
-          )
-        ) {
-          this._closeZoomInside(wrapper);
-          return;
-        }
-        wrapper.classList.add('product-media-gallery__zoom-inside--active');
-        const img = wrapper.querySelector('[data-image-zoom]');
-        if (img && zoomUrl && img.src !== zoomUrl) {
-          wrapper.setAttribute('data-zoom-original-src', img.src || '');
-          img.src = zoomUrl;
-        }
-        this._zoomInsideWrapper = wrapper;
-        let panzoomApplied = false;
-        if (typeof Panzoom !== 'undefined' && img) {
-          try {
-            this._zoomInsidePanzoom = Panzoom(img, {
-              startScale: 2,
-              maxScale: 2,
-              minScale: 1,
-              cursor: 'move',
-              contain: 'outside',
-            });
-            this._zoomInsideWheel = e => {
-              e.preventDefault();
-              this._zoomInsidePanzoom.zoomWithWheel(e);
-            };
-            wrapper.addEventListener('wheel', this._zoomInsideWheel, {
-              passive: false,
-            });
-            panzoomApplied = true;
-          } catch (err) {
-            this._zoomInsidePanzoom = null;
+      async _setProductGalleryTouchEnabled(enabled) {
+        const slideshow = this._getProductMainSwiperEl();
+        if (!slideshow) return;
+
+        const invoke = swiper => {
+          if (!swiper) return;
+          swiper.allowTouchMove = enabled;
+          if (swiper.params) swiper.params.allowTouchMove = enabled;
+        };
+
+        if (typeof slideshow.getSwiper === 'function') {
+          const swiper = slideshow.getSwiper();
+          if (swiper) {
+            invoke(swiper);
+            return;
           }
         }
-        if (!panzoomApplied && img) {
-          img.style.transform = 'scale(2)';
-          img.style.transformOrigin = 'center center';
+
+        if (slideshow.swiper) {
+          invoke(slideshow.swiper);
         }
-        this._zoomInsideClickOutside = e => {
-          if (wrapper.contains(e.target)) return;
-          this._closeZoomInside(wrapper);
-          document.removeEventListener('click', this._zoomInsideClickOutside);
-          document.removeEventListener('keydown', this._zoomInsideKeydown);
+      }
+
+      _ensureZoomStage(wrapper, img) {
+        let stage = wrapper.querySelector('[data-image-zoom-stage]');
+        if (stage) return stage;
+        stage = document.createElement('div');
+        stage.className = 'product-media-gallery__zoom-stage';
+        stage.setAttribute('data-image-zoom-stage', '');
+        wrapper.insertBefore(stage, img);
+        stage.appendChild(img);
+        return stage;
+      }
+
+      _removeZoomStage(wrapper) {
+        const stage = wrapper.querySelector('[data-image-zoom-stage]');
+        const img = wrapper.querySelector('[data-image-zoom]');
+        if (!stage || !img) return;
+        wrapper.insertBefore(img, stage);
+        stage.remove();
+      }
+
+      _applyZoomAtPoint(panzoom, pointerEvent) {
+        if (!panzoom) return;
+        const scale = this._zoomInsideTargetScale;
+        panzoom.zoom(1, { animate: false, force: true });
+
+        if (pointerEvent && typeof panzoom.zoomToPoint === 'function') {
+          panzoom.zoomToPoint(
+            scale,
+            {
+              clientX: pointerEvent.clientX,
+              clientY: pointerEvent.clientY,
+            },
+            { animate: false }
+          );
+          return;
+        }
+
+        panzoom.zoom(scale, { animate: false, force: true });
+      }
+
+      _bindInsidePanzoomEvents(wrapper) {
+        this._zoomInsidePanzoomChange = event => {
+          if (!this._zoomInsideReady) return;
+          const scale = event?.detail?.scale;
+          if (typeof scale !== 'number') return;
+          if (scale <= 1.01) {
+            this._closeZoomInside(wrapper);
+          }
         };
+        wrapper.addEventListener('panzoomchange', this._zoomInsidePanzoomChange);
+      }
+
+      _unbindInsidePanzoomEvents(wrapper) {
+        if (this._zoomInsidePanzoomChange && wrapper) {
+          wrapper.removeEventListener(
+            'panzoomchange',
+            this._zoomInsidePanzoomChange
+          );
+        }
+        this._zoomInsidePanzoomChange = null;
+      }
+
+      _initInsidePanzoom(wrapper, img, pointerEvent) {
+        if (typeof Panzoom === 'undefined' || !img) return false;
+
+        try {
+          this._ensureZoomStage(wrapper, img);
+          this._zoomInsidePanzoom = Panzoom(img, {
+            startScale: 1,
+            maxScale: 4,
+            minScale: 1,
+            cursor: 'move',
+            contain: 'outside',
+            animate: false,
+            touchAction: 'none',
+            panOnlyWhenZoomed: true,
+            disablePan: false,
+            roundPixels: true,
+          });
+          this._zoomInsideWheel = e => {
+            e.preventDefault();
+            this._zoomInsidePanzoom.zoomWithWheel(e);
+          };
+          wrapper.addEventListener('wheel', this._zoomInsideWheel, {
+            passive: false,
+          });
+          this._bindInsidePanzoomEvents(wrapper);
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              this._applyZoomAtPoint(this._zoomInsidePanzoom, pointerEvent);
+              this._zoomInsideReady = true;
+            });
+          });
+          return true;
+        } catch (err) {
+          this._zoomInsidePanzoom = null;
+          return false;
+        }
+      }
+
+      _setZoomOutControlVisible(wrapper, visible) {
+        const context =
+          wrapper?.closest('.product__media-item-wrapper') || wrapper?.parentElement;
+        const button = context?.querySelector('[data-image-zoom-out]');
+        const mainSlideshow = this._getProductMainSwiperEl();
+        if (button) {
+          button.hidden = !visible;
+          button.tabIndex = visible ? 0 : -1;
+          button.setAttribute('aria-hidden', visible ? 'false' : 'true');
+        }
+        context?.classList.toggle('is-slide-zoomed', visible);
+        mainSlideshow?.classList.toggle('is-image-zoomed', visible);
+      }
+
+      _bindZoomInsideDismiss(wrapper) {
         this._zoomInsideKeydown = e => {
           if (e.code === 'Escape') {
             this._closeZoomInside(wrapper);
-            document.removeEventListener('click', this._zoomInsideClickOutside);
             document.removeEventListener('keydown', this._zoomInsideKeydown);
           }
         };
-        document.addEventListener('click', this._zoomInsideClickOutside);
         document.addEventListener('keydown', this._zoomInsideKeydown);
       }
 
+      _openZoomInside(wrapper, zoomUrl, pointerEvent) {
+        if (this._zoomInsideBusy) return;
+        if (
+          wrapper.classList.contains('product-media-gallery__zoom-inside--active')
+        ) {
+          return;
+        }
+        this._zoomInsideBusy = true;
+        this._zoomInsideReady = false;
+
+        wrapper.classList.add('product-media-gallery__zoom-inside--active');
+        const img = wrapper.querySelector('[data-image-zoom]');
+        this._zoomInsideWrapper = wrapper;
+        this._setProductGalleryTouchEnabled(false);
+        this._setZoomOutControlVisible(wrapper, true);
+
+        const finishOpen = () => {
+          const panzoomApplied = this._initInsidePanzoom(
+            wrapper,
+            img,
+            pointerEvent
+          );
+          this._zoomInsideBusy = false;
+          this._bindZoomInsideDismiss(wrapper);
+          if (!panzoomApplied) {
+            this._closeZoomInside(wrapper);
+          }
+        };
+
+        const startOpen = () => requestAnimationFrame(finishOpen);
+
+        if (img && zoomUrl && img.src !== zoomUrl) {
+          wrapper.setAttribute('data-zoom-original-src', img.src || '');
+          const onReady = () => {
+            img.removeEventListener('load', onReady);
+            startOpen();
+          };
+          img.addEventListener('load', onReady);
+          img.src = zoomUrl;
+          if (img.complete) {
+            img.removeEventListener('load', onReady);
+            startOpen();
+          }
+          return;
+        }
+
+        startOpen();
+      }
+
       _closeZoomInside(wrapper) {
-        if (!wrapper) return;
+        if (!wrapper || wrapper.dataset.zoomClosing === 'true') return;
+        wrapper.dataset.zoomClosing = 'true';
+        this._zoomInsideReady = false;
 
         const img = wrapper.querySelector('[data-image-zoom]');
+        this._zoomInsideBusy = false;
+        this._setProductGalleryTouchEnabled(true);
+        this._setZoomOutControlVisible(wrapper, false);
+        this._unbindInsidePanzoomEvents(wrapper);
 
-        // 1. Teardown Panzoom and clear any transform so the image returns to original size/position
         if (this._zoomInsidePanzoom) {
           if (this._zoomInsideWheel) {
             wrapper.removeEventListener('wheel', this._zoomInsideWheel);
             this._zoomInsideWheel = null;
           }
+          try {
+            this._zoomInsidePanzoom.reset({ animate: false });
+          } catch (error) {
+            // ignore reset errors during teardown
+          }
           this._zoomInsidePanzoom.resetStyle();
           this._zoomInsidePanzoom.destroy();
           this._zoomInsidePanzoom = null;
         }
+
         if (img) {
-          img.style.transform = '';
-          img.style.transformOrigin = '';
-          img.style.cursor = '';
+          img.style.removeProperty('transform');
+          img.style.removeProperty('transform-origin');
+          img.style.removeProperty('cursor');
+          img.style.removeProperty('width');
+          img.style.removeProperty('height');
         }
 
-        // 2. Restore original image src and remove zoom state
+        this._removeZoomStage(wrapper);
         wrapper.classList.remove('product-media-gallery__zoom-inside--active');
+
         const originalSrc = wrapper.getAttribute('data-zoom-original-src');
-        if (originalSrc) {
+        if (originalSrc && img) {
           img.src = originalSrc;
           wrapper.removeAttribute('data-zoom-original-src');
         }
 
-        // 3. Remove document-level listeners
-        if (this._zoomInsideClickOutside) {
-          document.removeEventListener('click', this._zoomInsideClickOutside);
-          this._zoomInsideClickOutside = null;
-        }
         if (this._zoomInsideKeydown) {
           document.removeEventListener('keydown', this._zoomInsideKeydown);
           this._zoomInsideKeydown = null;
         }
         if (this._zoomInsideWrapper === wrapper) this._zoomInsideWrapper = null;
+        delete wrapper.dataset.zoomClosing;
       }
 
       _closeAnyZoomInside() {

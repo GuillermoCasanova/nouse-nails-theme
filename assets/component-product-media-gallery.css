@@ -114,16 +114,43 @@ media-gallery {
 /* Zoom inside image container (Panzoom controls transform when script loaded) */
 .product__media-item-wrapper
   [data-image-zoom-wrapper].product-media-gallery__zoom-inside--active {
-  position: relative;
   overflow: hidden;
-  cursor: move;
-  width: 100%;
-  min-height: 12rem;
+  cursor: grab;
+  touch-action: none;
 }
 
+[data-image-zoom-wrapper].product-media-gallery__zoom-inside--active:active {
+  cursor: grabbing;
+}
+
+.product-media-gallery__zoom-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+[data-image-zoom-wrapper].product-media-gallery__zoom-inside--active
+  .product-media-gallery__zoom-stage
+  [data-image-zoom] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
 
 .product__media-item-wrapper {
   min-width: 50vw !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.product__media-item-wrapper [data-image-zoom-wrapper] {
+  border-radius: inherit;
 }
 
 
@@ -137,10 +164,64 @@ media-gallery {
   }
 }
 
-[data-image-zoom-wrapper].product-media-gallery__zoom-inside--active
-  [data-image-zoom] {
-  transform-origin: center center;
+.product__media-item-wrapper .product__media-icon--zoom-control {
+  z-index: 30;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  color: rgb(var(--color-brand-2));
+  background-color: rgb(var(--color-brand-1));
+  border: 0.15rem solid rgba(var(--color-brand-2), 0.35);
+  box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.12);
+}
+
+.product__media-item-wrapper
+  .product__media-icon--zoom-control[hidden] {
+  display: none;
+}
+
+.product__media-item-wrapper
+  .product__media-icon--zoom-control:not([hidden]) {
+  display: flex;
+}
+
+.product__media-item-wrapper .product__media-icon--zoom-control svg {
   display: block;
+  width: 1.94rem;
+  height: 1.94rem;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.product__media-item-wrapper .product__media-icon--zoom-control svg path {
+  fill: currentColor;
+}
+
+[data-image-zoom-wrapper].product-media-gallery__zoom-inside--active {
+  position: relative;
+  z-index: 1;
+}
+
+.product-media-gallery__main.is-image-zoomed .product-media-gallery__navigation {
+  z-index: 25;
+  opacity: 1 !important;
+  pointer-events: none;
+  visibility: visible;
+}
+
+.product-media-gallery__main.is-image-zoomed
+  .product-media-gallery__nav-button,
+.product-media-gallery__main.is-image-zoomed
+  .swiper-slideshow__nav-button {
+  pointer-events: auto;
+  opacity: 1 !important;
+  visibility: visible;
+}
+
+.product__media-item-wrapper.is-slide-zoomed .product__media-icon--zoom-control {
+  z-index: 35;
 }
 
 .product__media-wrapper custom-slideshow {
@@ -1237,7 +1318,12 @@ media-gallery .swiper-pagination-bullet.swiper-pagination-bullet-active {
 .product-media-gallery__main
   .swiper-slide:not(.swiper-slide-active)
   .product__media,
-.product__media-icon,
-.product__media-icon svg {
+.product-media-gallery__main
+  .swiper-slide:not(.swiper-slide-active)
+  .product__media-icon,
+.product-media-gallery__main
+  .swiper-slide:not(.swiper-slide-active)
+  .product__media-icon
+  svg {
   pointer-events: none !important;
 }
