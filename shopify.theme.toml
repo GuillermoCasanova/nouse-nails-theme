@@ -1,0 +1,9 @@
+# NOUS Nails (nousnails.com) — Shopify admin store: hae-beauty.myshopify.com
+# Used automatically by Shopify CLI for this repo (see `shopify theme dev`).
+
+[environments.default]
+store = "hae-beauty"
+
+[environments.production]
+store = "hae-beauty"
+# Live theme name on the store: nous-nails-theme/main

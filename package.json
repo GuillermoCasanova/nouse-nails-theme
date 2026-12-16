@@ -4,6 +4,9 @@
   "description": "Nous Nails Shopify Theme",
   "main": "theme.js",
   "scripts": {
+    "theme:dev": "shopify theme dev",
+    "theme:push:dev": "shopify theme push --development",
+    "theme:push:live": "shopify theme push --live",
     "start": "node theme.js",
     "test": "node test-theme.js",
     "extract-critical-css": "node scripts/extract-critical-css.js",

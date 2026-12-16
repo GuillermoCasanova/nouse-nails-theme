@@ -193,10 +193,19 @@ media-gallery {
   height: 1.94rem;
   flex-shrink: 0;
   color: inherit;
+  overflow: visible;
+}
+
+.product__media-item-wrapper .product__media-icon--zoom-control .product__media-icon__graphic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
 }
 
 .product__media-item-wrapper .product__media-icon--zoom-control svg path {
   fill: currentColor;
+  stroke: none;
 }
 
 [data-image-zoom-wrapper].product-media-gallery__zoom-inside--active {
