@@ -533,7 +533,7 @@
       "announcement-bar": {
         "type": "announcement-bar",
         "settings": {
-          "announcement_text": "<p>Free U.S. Shipping Over $30+</p>",
+          "announcement_text": "<p>20% Off Out of Office Sale (Buy Now, Ship 12/29) | Free U.S. Shipping Over $30+</p>",
           "color_scheme": "scheme-cc80f6b4-b558-4219-8256-b69a754c7c0a",
           "show_close_button": true
         }
